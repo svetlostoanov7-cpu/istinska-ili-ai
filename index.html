@@ -568,6 +568,21 @@ try {
           <button class="ad-btn" id="adBtnTasks" type="button">🎁 Гледай реклама и вземи +5 снимки</button>
           <p class="ad-diag" id="adDiagTasks" hidden aria-live="polite"></p>
         </article>
+        <article class="task-card ad-task-card" id="taskAdsgramCard">
+          <div class="ad-task-head">
+            <div class="icon-circle yellow"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <div class="task-main">
+              <h3>Бонус задача</h3><p>Изпълни задачата отдолу и вземи +100 точки.</p>
+            </div>
+          </div>
+          <adsgram-task data-block-id="task-69024" data-debug="false" class="adsgram-task" id="adsgramTask">
+            <span slot="reward">+100 точки</span>
+            <span slot="button">Изпълни</span>
+            <span slot="claim">Вземи +100 точки</span>
+            <span slot="done">Готово ✓</span>
+          </adsgram-task>
+          <p class="ad-diag" id="adsgramTaskDiag" hidden aria-live="polite"></p>
+        </article>
       </div>
 
       <div class="group-title">Приятели</div>
@@ -1399,6 +1414,20 @@ el("nextBtn").addEventListener("click", function(){
 });
 el("adBtnGame").addEventListener("click", watchAd);
 el("adBtnTasks").addEventListener("click", watchAd);
+(function(){
+  var taskEl = document.getElementById("adsgramTask");
+  if (!taskEl) return;
+  taskEl.addEventListener("reward", function(){
+    addPoints(100);
+    saveState();
+    updateAll();
+    showToast("Браво! +100 точки от бонус задачата 🎉");
+  });
+  taskEl.addEventListener("onBannerNotFound", function(){
+    var diag = document.getElementById("adsgramTaskDiag");
+    if (diag){ diag.hidden = false; diag.textContent = "В момента няма бонус задача. Опитай пак след малко."; }
+  });
+})();
 el("resultTrainingBtn").addEventListener("click", startTraining);
 el("resultTasksBtn").addEventListener("click", function(){ showScreen("tasks"); });
 el("shareResultBtn").addEventListener("click", function(){
